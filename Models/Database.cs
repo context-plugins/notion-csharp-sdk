@@ -73,7 +73,7 @@ public record Database
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("cover")]
-    public File? Cover { get; init; }
+    public object? Cover { get; init; }
 
     /// <summary>
     /// Schema of database properties. Keys are property names, values are property schema objects defining the type and configuration of each column.

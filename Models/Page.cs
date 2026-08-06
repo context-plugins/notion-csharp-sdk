@@ -73,7 +73,7 @@ public record Page
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("cover")]
-    public File? Cover { get; init; }
+    public FileModel? Cover { get; init; }
 
     /// <summary>
     /// Property values of the page. Keys are property names or IDs.

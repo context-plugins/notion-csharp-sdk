@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Notion.Models.Enums;
 
 namespace Notion.Models;
 
@@ -13,7 +12,7 @@ public record PaginatedList
     /// Always "list" for paginated responses.
     /// </summary>
     [JsonPropertyName("object")]
-    public required ObjectModel Object { get; init; }
+    public required object Object { get; init; }
 
     /// <summary>
     /// The array of result objects for the current page.

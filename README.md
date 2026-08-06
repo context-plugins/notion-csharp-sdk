@@ -1,8 +1,8 @@
-# Notion
+# notion
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
 
-The Notion SDK for .NET provides access to the Notion REST APIs from .NET applications.
+The notion SDK for .NET provides access to the notion REST APIs from .NET applications.
 
 The Notion API allows developers to integrate with Notion workspaces programmatically. Build integrations that connect Notion with other tools, automate workflows, and manage workspace content including pages, databases, blocks, users, comments, and search. Notion is an all-in-one workspace that combines notes, tasks, wikis, and databases into a flexible, collaborative platform.
 

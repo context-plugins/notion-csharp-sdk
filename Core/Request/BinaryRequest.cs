@@ -1,4 +1,5 @@
 using System.Net.Http;
+using System.Net.Http.Headers;
 using Notion.Core.Models;
 
 namespace Notion.Core.Request;
@@ -16,6 +17,11 @@ internal sealed class BinaryRequest : IRequest
     {
         var content = new StreamContent(new NonDisposingStream(_binaryContent.Stream));
         content.Headers.ContentType = _binaryContent.ContentType;
+        if (_binaryContent.FileName is { } fileName)
+            content.Headers.ContentDisposition = new ContentDispositionHeaderValue("attachment")
+            {
+                FileNameStar = fileName,
+            };
         return content;
     }
 
