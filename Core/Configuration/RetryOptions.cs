@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 
-namespace Notion.Core.Configuration;
+namespace NotionApi.Core.Configuration;
 
 public record RetryOptions
 {

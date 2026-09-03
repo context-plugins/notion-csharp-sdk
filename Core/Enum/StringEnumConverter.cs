@@ -4,9 +4,9 @@ using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Notion.Core.Enum;
+namespace NotionApi.Core.Enum;
 
-public sealed class StringEnumConverter<TEnum> : JsonConverter<TEnum> where TEnum : StringEnum<TEnum>
+internal sealed class StringEnumConverter<TEnum> : JsonConverter<TEnum> where TEnum : StringEnum<TEnum>
 {
     private static readonly ConcurrentDictionary<Type, Func<string, TEnum>> FromValueCoreCache = new();
 

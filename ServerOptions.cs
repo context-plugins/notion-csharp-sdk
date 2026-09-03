@@ -1,6 +1,6 @@
-using Notion.Servers;
+using NotionApi.Servers;
 
-namespace Notion;
+namespace NotionApi;
 
 public class ServerOptions
 {

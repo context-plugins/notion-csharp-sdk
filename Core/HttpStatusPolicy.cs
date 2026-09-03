@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 
-namespace Notion.Core;
+namespace NotionApi.Core;
 
 internal sealed class HttpStatusPolicy
 {

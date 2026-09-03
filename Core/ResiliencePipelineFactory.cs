@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 using Polly;
 using Polly.Retry;
 using Polly.Timeout;
-using Notion.Core.Configuration;
-using Notion.Core.Logging;
-using Notion.Core.Request;
+using NotionApi.Core.Configuration;
+using NotionApi.Core.Logging;
+using NotionApi.Core.Request;
 
-namespace Notion.Core;
+namespace NotionApi.Core;
 
 internal sealed class ResiliencePipelineFactory
 {

@@ -1,9 +1,9 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Notion.Core.Extensions;
+using NotionApi.Core.Extensions;
 
-namespace Notion.Core.Converters;
+namespace NotionApi.Core.Converters;
 
 internal sealed class DateOnlyDateTimeOffsetConverter : JsonConverter<DateTimeOffset>
 {

@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Notion.Core.Enum;
+using NotionApi.Core.Enum;
 
-namespace Notion.Core.Authentication.OAuth2.AuthorizationCode;
+namespace NotionApi.Core.Authentication.OAuth2.AuthorizationCode;
 
 [JsonConverter(typeof(StringEnumConverter<PkceMethod>))]
 public sealed record PkceMethod : StringEnum<PkceMethod>

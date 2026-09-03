@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Notion.Core.ErrorResponse;
+namespace NotionApi.Core.ErrorResponse;
 
 public sealed class RawError
 {

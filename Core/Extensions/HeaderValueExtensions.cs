@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net.Http.Headers;
 
-namespace Notion.Core.Extensions;
+namespace NotionApi.Core.Extensions;
 
 internal static class HeaderValueExtensions
 {

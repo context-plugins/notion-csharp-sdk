@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Notion.Core.Exceptions;
+namespace NotionApi.Core.Exceptions;
 
 public sealed class AuthSchemeException : Exception
 {

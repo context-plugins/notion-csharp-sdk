@@ -1,8 +1,8 @@
 using System;
 using Microsoft.Extensions.Logging;
-using Notion.Core.Configuration;
+using NotionApi.Core.Configuration;
 
-namespace Notion.Core.Logging;
+namespace NotionApi.Core.Logging;
 
 internal static class LoggingEnvironment
 {

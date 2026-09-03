@@ -2,30 +2,51 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core;
-using Notion.Core.Exceptions;
-using Notion.Core.Models;
-using Notion.Core.Request;
-using Notion.Core.Response;
-using Notion.Errors;
-using Notion.Models;
+using NotionApi.Core;
+using NotionApi.Core.Exceptions;
+using NotionApi.Core.Logging;
+using NotionApi.Core.Models;
+using NotionApi.Core.Request;
+using NotionApi.Core.Response;
+using NotionApi.Errors;
+using NotionApi.Models;
 
-namespace Notion.Api;
+namespace NotionApi;
 
 /// <summary>
-/// Blocks are the fundamental units of content in Notion. Every page is composed of blocks, which can be paragraphs, headings, images, tables, lists, and many other types. Blocks can have children, forming a tree structure. Use these endpoints to retrieve, update, delete blocks and manage block children.
+/// The Notion API allows developers to integrate with Notion workspaces programmatically. Build integrations that connect Notion with other tools, automate workflows, and manage workspace content including pages, databases, blocks, users, comments, and search. Notion is an all-in-one workspace that combines notes, tasks, wikis, and databases into a flexible, collaborative platform.
 /// </summary>
-public sealed class Blocks
+public sealed class NotionApiClient
 {
     private readonly RawClient _rawClient;
     private readonly Server _server;
     private readonly AuthSchemes _auth;
 
-    internal Blocks(RawClient rawClient, Server server, AuthSchemes auth)
+    public NotionApiClient(HttpClient httpClient, NotionApiClientOptions options)
     {
-        _rawClient = rawClient;
-        _server = server;
-        _auth = auth;
+        _server = new Server(options.Environment, options.Server);
+        var queryParameterFactory = new QueryParameterFactory([]);
+        var templateParamsFactory = new TemplateParamsFactory([]);
+        var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
+        var httpStatusPolicy = new HttpStatusPolicy([]);
+        var headersFactory =
+            new HeadersFactory([new HeaderParam("User-Agent", "NotionApiClient/2022-06-28 CSharp"),
+                    new HeaderParam("X-APIMatic-Lang", "CSharp"),
+                    new HeaderParam("X-APIMatic-Package-Version", "2022-06-28"),
+                    new HeaderParam("X-APIMatic-Gen-Version", "4.0.0"),
+                    new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
+                    new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime)]);
+        var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry);
+        var httpLogger = new HttpLogger(options.Logging, "NotionApiClient");
+        _rawClient =
+            new RawClient(httpClient,
+                urlFactory,
+                httpStatusPolicy,
+                headersFactory,
+                resiliencePipelineFactory,
+                httpLogger,
+                options.Hooks);
+        _auth = new AuthSchemes(options);
     }
 
     /// <summary>

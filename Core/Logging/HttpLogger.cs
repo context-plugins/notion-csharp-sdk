@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using Notion.Core.Configuration;
+using NotionApi.Core.Configuration;
 
-namespace Notion.Core.Logging;
+namespace NotionApi.Core.Logging;
 
 internal sealed class HttpLogger
 {

@@ -1,7 +1,7 @@
 using System;
 using System.Net;
 
-namespace Notion.Core.Configuration;
+namespace NotionApi.Core.Configuration;
 
 public sealed record RetryAttempt
 {

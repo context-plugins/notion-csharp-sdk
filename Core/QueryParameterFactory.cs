@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Notion.Core.Models;
+using NotionApi.Core.Models;
 
-namespace Notion.Core;
+namespace NotionApi.Core;
 
 internal sealed class QueryParameterFactory
 {

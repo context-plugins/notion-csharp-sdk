@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace Notion.Core.Webhooks.Signing;
+namespace NotionApi.Core.Webhooks.Signing;
 
 internal abstract record SignatureAlgorithm
 {

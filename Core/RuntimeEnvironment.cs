@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Notion.Core;
+namespace NotionApi.Core;
 
 internal static class RuntimeEnvironment
 {

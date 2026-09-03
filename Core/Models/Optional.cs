@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
 internal readonly record struct Optional<TValue>

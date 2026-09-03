@@ -1,6 +1,6 @@
 using System.Net.Http.Headers;
 
-namespace Notion.Core.Pagination.States;
+namespace NotionApi.Core.Pagination.States;
 
 internal interface IPageState<in TResponse, out TState>
 {

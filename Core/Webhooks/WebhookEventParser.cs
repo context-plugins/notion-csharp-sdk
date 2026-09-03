@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Notion.Core.Webhooks;
+namespace NotionApi.Core.Webhooks;
 
 public abstract class WebhookEventParser<TEvent>
     where TEvent : class

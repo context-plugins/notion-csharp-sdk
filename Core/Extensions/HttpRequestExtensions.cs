@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Net.Http.Headers;
-using Notion.Core.Models;
+using NotionApi.Core.Models;
 
-namespace Notion.Core.Extensions;
+namespace NotionApi.Core.Extensions;
 
 internal static class HttpRequestExtensions
 {

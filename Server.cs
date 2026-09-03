@@ -1,7 +1,7 @@
-using Notion.Core.Models;
-using Notion.Servers;
+using NotionApi.Core.Models;
+using NotionApi.Servers;
 
-namespace Notion;
+namespace NotionApi;
 
 public class Server
 {

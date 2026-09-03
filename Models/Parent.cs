@@ -1,8 +1,9 @@
 using System;
 using System.Text.Json.Serialization;
-using Notion.Models.Enums;
+using NotionApi.Core.Models;
+using NotionApi.Models.Enums;
 
-namespace Notion.Models;
+namespace NotionApi.Models;
 
 /// <summary>
 /// A Parent object represents the parent of a page, database, or block. The parent can be a workspace, page, database, or block.
@@ -42,4 +43,7 @@ public record Parent
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("workspace")]
     public bool? Workspace { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

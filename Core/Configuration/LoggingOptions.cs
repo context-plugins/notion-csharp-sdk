@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 
-namespace Notion.Core.Configuration;
+namespace NotionApi.Core.Configuration;
 
 public record LoggingOptions
 {

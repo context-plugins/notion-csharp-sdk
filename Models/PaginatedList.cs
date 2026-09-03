@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using NotionApi.Core.Models;
 
-namespace Notion.Models;
+namespace NotionApi.Models;
 
 /// <summary>
 /// A paginated list of results returned by list and query endpoints. All paginated responses follow the same structure with a results array, pagination info, and object type.
@@ -12,7 +13,7 @@ public record PaginatedList
     /// Always "list" for paginated responses.
     /// </summary>
     [JsonPropertyName("object")]
-    public required object Object { get; init; }
+    public string Object { get; } = "list";
 
     /// <summary>
     /// The array of result objects for the current page.
@@ -45,4 +46,7 @@ public record PaginatedList
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("request_id")]
     public string? RequestId { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

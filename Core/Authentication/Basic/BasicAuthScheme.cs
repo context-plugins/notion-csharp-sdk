@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Notion.Core.Authentication.Basic;
+namespace NotionApi.Core.Authentication.Basic;
 
 internal sealed class BasicAuthScheme : IAuthScheme
 {

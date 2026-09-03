@@ -4,9 +4,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.Exceptions;
+using NotionApi.Core.Exceptions;
 
-namespace Notion.Core.Authentication;
+namespace NotionApi.Core.Authentication;
 
 /// <summary>
 /// Represents multiple alternative schemes (OR logic).

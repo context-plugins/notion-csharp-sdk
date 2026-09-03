@@ -5,12 +5,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.ErrorResponse;
-using Notion.Core.Models;
-using Notion.Core.Request;
-using Notion.Core.Response;
+using NotionApi.Core.ErrorResponse;
+using NotionApi.Core.Models;
+using NotionApi.Core.Request;
+using NotionApi.Core.Response;
 
-namespace Notion.Core.Authentication.OAuth2.AuthorizationCode;
+namespace NotionApi.Core.Authentication.OAuth2.AuthorizationCode;
 
 internal sealed class OAuth2AuthorizationCodeStrategy
     : IOAuth2RefreshableTokenStrategy<OAuth2AuthorizationCodeCredentials>
@@ -112,13 +112,8 @@ internal sealed class OAuth2AuthorizationCodeStrategy
         return [new HeaderParam("Authorization", $"Basic {encoded}")];
     }
 
-    private static IReadOnlyList<Param> BodyParams(string clientId, string? clientSecret)
-    {
-        List<Param> parameters = [new("client_id", clientId)];
-        if (clientSecret is not null)
-            parameters.Add(new Param("client_secret", clientSecret));
-        return parameters;
-    }
+    private static IReadOnlyList<Param> BodyParams(string clientId, string? clientSecret) =>
+        [new("client_id", clientId), new("client_secret", clientSecret)];
 
     private static IReadOnlyCollection<Param> BuildAuthorizationQueryParams(
         OAuth2AuthorizationCodeCredentials credentials, PkceValues? pkce)

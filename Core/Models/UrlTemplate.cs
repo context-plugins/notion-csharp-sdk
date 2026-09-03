@@ -1,3 +1,3 @@
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 internal readonly record struct UrlTemplate(string BaseUrl, string Path, TemplateParam[] Variables);

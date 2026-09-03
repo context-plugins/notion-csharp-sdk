@@ -1,8 +1,8 @@
 using System;
 using System.Text.Json.Serialization;
-using Notion.Core.Enum;
+using NotionApi.Core.Enum;
 
-namespace Notion.Servers;
+namespace NotionApi.Servers;
 
 [JsonConverter(typeof(StringEnumConverter<ServerEnvironment>))]
 public record ServerEnvironment : StringEnum<ServerEnvironment>

@@ -1,6 +1,6 @@
 using System;
 
-namespace Notion.Core.Exceptions;
+namespace NotionApi.Core.Exceptions;
 
 public sealed class SdkException<TError> : Exception
 {

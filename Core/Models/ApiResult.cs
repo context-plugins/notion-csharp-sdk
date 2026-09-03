@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
-using Notion.Core.Exceptions;
+using NotionApi.Core.Exceptions;
 
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 /// <summary>
 ///     Represents either a successful response of type <typeparamref name="TResponse" />

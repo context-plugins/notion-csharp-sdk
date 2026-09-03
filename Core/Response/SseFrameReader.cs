@@ -5,9 +5,9 @@ using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.Exceptions;
+using NotionApi.Core.Exceptions;
 
-namespace Notion.Core.Response;
+namespace NotionApi.Core.Response;
 
 internal static class SseFrameReader
 {

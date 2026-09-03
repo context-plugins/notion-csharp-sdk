@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace Notion.Core.Pagination.States;
+namespace NotionApi.Core.Pagination.States;
 
 internal sealed record CursorState<TResponse> : IPageState<TResponse, CursorState<TResponse>>
 {

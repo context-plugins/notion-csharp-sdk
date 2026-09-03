@@ -1,4 +1,4 @@
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 internal enum SerializationFormat
 {

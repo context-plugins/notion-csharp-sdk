@@ -1,6 +1,6 @@
-using Notion.Core.Enum;
+using NotionApi.Core.Enum;
 
-namespace Notion.Core.Webhooks;
+namespace NotionApi.Core.Webhooks;
 
 public abstract record WebhookEvent<TPayload>
 {

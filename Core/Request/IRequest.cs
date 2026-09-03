@@ -1,6 +1,6 @@
 using System.Net.Http;
 
-namespace Notion.Core.Request;
+namespace NotionApi.Core.Request;
 
 internal interface IRequest
 {

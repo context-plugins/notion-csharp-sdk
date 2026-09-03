@@ -1,6 +1,6 @@
-using Notion.Core.Models;
+using NotionApi.Core.Models;
 
-namespace Notion.Servers;
+namespace NotionApi.Servers;
 
 public class DefaultOptions
 {

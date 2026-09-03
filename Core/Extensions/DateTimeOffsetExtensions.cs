@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Notion.Core.Extensions;
+namespace NotionApi.Core.Extensions;
 
 internal static class DateTimeOffsetExtensions
 {

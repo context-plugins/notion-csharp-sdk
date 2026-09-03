@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.ErrorResponse;
-using Notion.Core.Models;
-using Notion.Models;
+using NotionApi.Core.ErrorResponse;
+using NotionApi.Core.Models;
+using NotionApi.Models;
 
-namespace Notion.Errors;
+namespace NotionApi.Errors;
 
 public sealed class DeleteBlockError : ApiError
 {

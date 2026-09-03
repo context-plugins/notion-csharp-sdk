@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Net.Http;
-using Notion.Core.Authentication;
-using Notion.Core.Request;
+using NotionApi.Core.Authentication;
+using NotionApi.Core.Request;
 
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 internal sealed class ApiRequest
 {

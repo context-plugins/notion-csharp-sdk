@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using NotionApi.Core.Models;
 
-namespace Notion.Models;
+namespace NotionApi.Models;
 
 public record BlocksChildrenRequest
 {
@@ -20,4 +21,7 @@ public record BlocksChildrenRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("after")]
     public Guid? After { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

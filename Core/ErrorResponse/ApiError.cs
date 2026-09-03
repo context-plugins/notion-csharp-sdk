@@ -2,10 +2,10 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.Models;
-using Notion.Core.Response;
+using NotionApi.Core.Models;
+using NotionApi.Core.Response;
 
-namespace Notion.Core.ErrorResponse;
+namespace NotionApi.Core.ErrorResponse;
 
 public abstract class ApiError
 {

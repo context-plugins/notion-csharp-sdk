@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.RegularExpressions;
 
-namespace Notion.Core.Validation;
+namespace NotionApi.Core.Validation;
 
 internal static class SchemaConstraintExtensions
 {

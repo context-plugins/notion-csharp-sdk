@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace Notion.Core.Pagination.States;
+namespace NotionApi.Core.Pagination.States;
 
 internal sealed record KeysetState<TResponse> : IPageState<TResponse, KeysetState<TResponse>>
 {

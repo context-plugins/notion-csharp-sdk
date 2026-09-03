@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Notion.Core.Webhooks;
+namespace NotionApi.Core.Webhooks;
 
 public sealed class WebhookRequest
 {

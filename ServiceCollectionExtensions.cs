@@ -3,15 +3,15 @@ using System.Net.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace Notion;
+namespace NotionApi;
 
 public static class ServiceCollectionExtensions
 {
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddNotionClient(Action<NotionClientOptions>? configure = null)
+        public IServiceCollection AddNotionApiClient(Action<NotionApiClientOptions>? configure = null)
         {
-            var options = new NotionClientOptions();
+            var options = new NotionApiClientOptions();
             configure?.Invoke(options);
             services.AddHttpClient();
             services.AddSingleton(sp =>
@@ -23,7 +23,7 @@ public static class ServiceCollectionExtensions
                         };
                     var httpClientFactory = sp.GetRequiredService<IHttpClientFactory>();
                     var httpClient = httpClientFactory.CreateClient();
-                    return new NotionClient(httpClient, options);
+                    return new NotionApiClient(httpClient, options);
                 });
             return services;
         }

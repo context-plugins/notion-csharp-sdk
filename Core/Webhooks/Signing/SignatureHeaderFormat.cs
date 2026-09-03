@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Notion.Core.Webhooks.Signing;
+namespace NotionApi.Core.Webhooks.Signing;
 
 internal abstract record SignatureHeaderFormat
 {

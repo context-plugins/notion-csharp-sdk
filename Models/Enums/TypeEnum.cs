@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Notion.Core.Enum;
+using NotionApi.Core.Enum;
 
-namespace Notion.Models.Enums;
+namespace NotionApi.Models.Enums;
 
 /// <summary>
 /// The type of parent.

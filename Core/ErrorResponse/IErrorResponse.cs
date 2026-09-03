@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Notion.Core.ErrorResponse;
+namespace NotionApi.Core.ErrorResponse;
 
 public interface IErrorResponse<TError>
 {

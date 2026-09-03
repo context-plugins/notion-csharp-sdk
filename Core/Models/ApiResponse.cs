@@ -1,7 +1,7 @@
-using Notion.Core.ErrorResponse;
-using Notion.Core.Response;
+using NotionApi.Core.ErrorResponse;
+using NotionApi.Core.Response;
 
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 internal sealed class ApiResponse<TResponse, TError>
 {

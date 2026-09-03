@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Notion.Core.Webhooks.Signing;
+namespace NotionApi.Core.Webhooks.Signing;
 
 internal abstract record MessageSegment
 {

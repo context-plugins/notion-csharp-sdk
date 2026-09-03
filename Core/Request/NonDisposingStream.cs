@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Notion.Core.Request;
+namespace NotionApi.Core.Request;
 
 internal sealed class NonDisposingStream : Stream
 {

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
-using Notion.Core.Models;
+using NotionApi.Core.Models;
 
-namespace Notion.Core.Pagination.States;
+namespace NotionApi.Core.Pagination.States;
 
 internal sealed record LinkState<TResponse> : IPageState<TResponse, LinkState<TResponse>>
 {

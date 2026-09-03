@@ -1,4 +1,4 @@
-namespace Notion.Core.Validation;
+namespace NotionApi.Core.Validation;
 
 public enum FormatKind
 {

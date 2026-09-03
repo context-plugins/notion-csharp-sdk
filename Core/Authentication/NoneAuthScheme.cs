@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Notion.Core.Authentication;
+namespace NotionApi.Core.Authentication;
 
 internal sealed class NoneAuthScheme : IAuthScheme
 {

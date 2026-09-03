@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Notion.Core.Authentication.OAuth2;
+namespace NotionApi.Core.Authentication.OAuth2;
 
 /// <summary>
 /// Extends <see cref="OAuthToken"/> with an optional refresh token for grant types that may

@@ -1,8 +1,9 @@
 using System;
 using System.Text.Json.Serialization;
-using Notion.Models.Enums;
+using NotionApi.Core.Models;
+using NotionApi.Models.Enums;
 
-namespace Notion.Models;
+namespace NotionApi.Models;
 
 /// <summary>
 /// A Block object represents a piece of content within a Notion page. Blocks are the building blocks of all page content and can be of many types including paragraphs, headings, lists, images, code, tables, and more. Blocks can contain other blocks as children, forming a tree structure.
@@ -13,7 +14,7 @@ public record Block
     /// Always "block" for block objects.
     /// </summary>
     [JsonPropertyName("object")]
-    public required Object1 Object { get; init; }
+    public string Object { get; } = "block";
 
     /// <summary>
     /// Unique identifier for the block.
@@ -79,4 +80,7 @@ public record Block
     /// </summary>
     [JsonPropertyName("has_children")]
     public required bool HasChildren { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

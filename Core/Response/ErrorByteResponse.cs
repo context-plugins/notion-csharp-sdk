@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.Models;
+using NotionApi.Core.Models;
 
-namespace Notion.Core.Response;
+namespace NotionApi.Core.Response;
 
 internal sealed class ErrorByteResponse : IResponse<ErrorByteContent>
 {

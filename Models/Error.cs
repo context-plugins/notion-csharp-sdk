@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Notion.Models.Enums;
+using NotionApi.Core.Models;
 
-namespace Notion.Models;
+namespace NotionApi.Models;
 
 /// <summary>
 /// An error response from the Notion API.
@@ -12,7 +12,7 @@ public record Error
     /// Always "error" for error responses.
     /// </summary>
     [JsonPropertyName("object")]
-    public required Object3 Object { get; init; }
+    public string Object { get; } = "error";
 
     /// <summary>
     /// The HTTP status code.
@@ -38,4 +38,7 @@ public record Error
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("request_id")]
     public string? RequestId { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

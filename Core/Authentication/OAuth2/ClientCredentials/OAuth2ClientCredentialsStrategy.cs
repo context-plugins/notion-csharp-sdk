@@ -4,12 +4,12 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.ErrorResponse;
-using Notion.Core.Models;
-using Notion.Core.Request;
-using Notion.Core.Response;
+using NotionApi.Core.ErrorResponse;
+using NotionApi.Core.Models;
+using NotionApi.Core.Request;
+using NotionApi.Core.Response;
 
-namespace Notion.Core.Authentication.OAuth2.ClientCredentials;
+namespace NotionApi.Core.Authentication.OAuth2.ClientCredentials;
 
 internal sealed class OAuth2ClientCredentialsStrategy : IOAuth2TokenStrategy<OAuth2ClientCredentials>
 {

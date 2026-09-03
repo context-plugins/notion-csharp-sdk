@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Notion.Core.Authentication.Basic;
+namespace NotionApi.Core.Authentication.Basic;
 
 public sealed class BasicAuthCredentials
 {

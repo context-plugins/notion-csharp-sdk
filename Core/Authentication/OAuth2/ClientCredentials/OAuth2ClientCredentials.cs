@@ -1,4 +1,4 @@
-namespace Notion.Core.Authentication.OAuth2.ClientCredentials;
+namespace NotionApi.Core.Authentication.OAuth2.ClientCredentials;
 
 public sealed class OAuth2ClientCredentials
 {

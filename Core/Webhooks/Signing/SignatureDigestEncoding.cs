@@ -1,6 +1,6 @@
 using System;
 
-namespace Notion.Core.Webhooks.Signing;
+namespace NotionApi.Core.Webhooks.Signing;
 
 internal abstract record SignatureDigestEncoding
 {

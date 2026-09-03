@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 public sealed class ErrorByteContent
 {

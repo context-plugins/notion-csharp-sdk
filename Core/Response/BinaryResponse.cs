@@ -2,9 +2,9 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
-using Notion.Core.Models;
+using NotionApi.Core.Models;
 
-namespace Notion.Core.Response;
+namespace NotionApi.Core.Response;
 
 internal sealed class BinaryResponse : IResponse<BinaryContent>
 {

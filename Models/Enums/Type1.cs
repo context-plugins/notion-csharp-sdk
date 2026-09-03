@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Notion.Core.Enum;
+using NotionApi.Core.Enum;
 
-namespace Notion.Models.Enums;
+namespace NotionApi.Models.Enums;
 
 /// <summary>
 /// The type of block. Determines which type-specific content field is present. Common types include paragraph, heading_1, heading_2, heading_3, bulleted_list_item, numbered_list_item, to_do, toggle, code, image, divider, table, and many more.

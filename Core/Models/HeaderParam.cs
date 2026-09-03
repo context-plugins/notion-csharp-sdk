@@ -1,3 +1,3 @@
-namespace Notion.Core.Models;
+namespace NotionApi.Core.Models;
 
 public readonly record struct HeaderParam(string Key, object? Value);

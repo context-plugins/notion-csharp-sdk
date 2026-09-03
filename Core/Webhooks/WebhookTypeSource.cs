@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json;
 
-namespace Notion.Core.Webhooks;
+namespace NotionApi.Core.Webhooks;
 
 internal abstract record WebhookTypeSource
 {
