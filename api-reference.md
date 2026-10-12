@@ -1,9 +1,11 @@
 # Reference
 
-> Source: [NotionApiClient](NotionApiClient.cs)
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a credential that cannot be applied as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+
+> Source: [NotionApiClient](src/NotionApi/NotionApiClient.cs)
 
 <details>
-<summary><code>Task&lt;PaginatedList&gt; AppendBlockChildren(Guid blockId, BlocksChildrenRequest body, string notionVersion = "2022-06-28", RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PaginatedList&gt; AppendBlockChildren(AppendBlockChildrenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -26,10 +28,28 @@ Creates and appends new children blocks to the parent block specified by block_i
 ```csharp
 try
 {
-    var response = await client.AppendBlockChildren(blockId, body);
+    var response = await client.AppendBlockChildren(new AppendBlockChildrenRequest
+    {
+        BlockId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        NotionVersion = "2022-06-28",
+        Body = new BlocksChildrenRequest
+        {
+            Children = [
+                new Block
+                {
+                    Object = Object1.Block,
+                    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+                    Type = Type1.Paragraph,
+                    CreatedTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+                    LastEditedTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+                    HasChildren = true,
+                },
+            ],
+        },
+    });
     // TODO: Handle 'response' of type PaginatedList
 }
-catch (SdkException<AppendBlockChildrenError> ex)
+catch (ApiException<AppendBlockChildrenError> ex)
 {
     if (ex.Error.TryGetError(out var error))
     {
@@ -41,16 +61,12 @@ catch (SdkException<AppendBlockChildrenError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>blockId</code> | <code>Guid</code> | The ID of the block to append children to. This can be a page ID to add content to a page. |
-| <code>body</code> | <code>[BlocksChildrenRequest](Models/BlocksChildrenRequest.cs)</code> | - |
-| <code>notionVersion</code> | <code>string</code> | The version of the Notion API to use. The current version is 2022-06-28. This header is required for all API requests.<br>**Default**: "2022-06-28" |
+<code>[AppendBlockChildrenRequest](src/NotionApi/Requests/AppendBlockChildrenRequest.cs)</code>
 
 </dd>
 </dl>
@@ -60,9 +76,9 @@ catch (SdkException<AppendBlockChildrenError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PaginatedList](Models/PaginatedList.cs)</code>
+**OnSuccess**: <code>[PaginatedList](src/NotionApi/Models/PaginatedList.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[AppendBlockChildrenError](Errors/AppendBlockChildrenError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/NotionApi/Core/Exceptions/ApiException.cs)&lt;[AppendBlockChildrenError](src/NotionApi/Errors/AppendBlockChildrenError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -73,7 +89,7 @@ catch (SdkException<AppendBlockChildrenError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Block&gt; DeleteBlock(Guid blockId, string notionVersion = "2022-06-28", RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Block&gt; DeleteBlock(DeleteBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -96,10 +112,14 @@ Sets a Block object, including page blocks, to archived: true using the ID speci
 ```csharp
 try
 {
-    var response = await client.DeleteBlock(blockId);
+    var response = await client.DeleteBlock(new DeleteBlockRequest
+    {
+        BlockId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        NotionVersion = "2022-06-28",
+    });
     // TODO: Handle 'response' of type Block
 }
-catch (SdkException<DeleteBlockError> ex)
+catch (ApiException<DeleteBlockError> ex)
 {
     if (ex.Error.TryGetError(out var error))
     {
@@ -111,15 +131,12 @@ catch (SdkException<DeleteBlockError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>blockId</code> | <code>Guid</code> | The ID of the block to delete (archive). |
-| <code>notionVersion</code> | <code>string</code> | The version of the Notion API to use. The current version is 2022-06-28. This header is required for all API requests.<br>**Default**: "2022-06-28" |
+<code>[DeleteBlockRequest](src/NotionApi/Requests/DeleteBlockRequest.cs)</code>
 
 </dd>
 </dl>
@@ -129,9 +146,9 @@ catch (SdkException<DeleteBlockError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Block](Models/Block.cs)</code>
+**OnSuccess**: <code>[Block](src/NotionApi/Models/Block.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[DeleteBlockError](Errors/DeleteBlockError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/NotionApi/Core/Exceptions/ApiException.cs)&lt;[DeleteBlockError](src/NotionApi/Errors/DeleteBlockError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -142,7 +159,7 @@ catch (SdkException<DeleteBlockError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Block&gt; RetrieveBlock(Guid blockId, string notionVersion = "2022-06-28", RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Block&gt; RetrieveBlock(RetrieveBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -165,10 +182,14 @@ Retrieves a Block object using the ID specified in the path. If the block is a p
 ```csharp
 try
 {
-    var response = await client.RetrieveBlock(blockId);
+    var response = await client.RetrieveBlock(new RetrieveBlockRequest
+    {
+        BlockId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        NotionVersion = "2022-06-28",
+    });
     // TODO: Handle 'response' of type Block
 }
-catch (SdkException<RetrieveBlockError> ex)
+catch (ApiException<RetrieveBlockError> ex)
 {
     if (ex.Error.TryGetError(out var error))
     {
@@ -180,15 +201,12 @@ catch (SdkException<RetrieveBlockError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>blockId</code> | <code>Guid</code> | The ID of the block to retrieve. |
-| <code>notionVersion</code> | <code>string</code> | The version of the Notion API to use. The current version is 2022-06-28. This header is required for all API requests.<br>**Default**: "2022-06-28" |
+<code>[RetrieveBlockRequest](src/NotionApi/Requests/RetrieveBlockRequest.cs)</code>
 
 </dd>
 </dl>
@@ -198,9 +216,9 @@ catch (SdkException<RetrieveBlockError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Block](Models/Block.cs)</code>
+**OnSuccess**: <code>[Block](src/NotionApi/Models/Block.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RetrieveBlockError](Errors/RetrieveBlockError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/NotionApi/Core/Exceptions/ApiException.cs)&lt;[RetrieveBlockError](src/NotionApi/Errors/RetrieveBlockError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -211,7 +229,7 @@ catch (SdkException<RetrieveBlockError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;PaginatedList&gt; RetrieveBlockChildren(Guid blockId, string? startCursor, int? pageSize, string notionVersion = "2022-06-28", RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;PaginatedList&gt; RetrieveBlockChildren(RetrieveBlockChildrenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -234,10 +252,14 @@ Returns a paginated array of child block objects contained in the block using th
 ```csharp
 try
 {
-    var response = await client.RetrieveBlockChildren(blockId, startCursor, pageSize);
+    var response = await client.RetrieveBlockChildren(new RetrieveBlockChildrenRequest
+    {
+        BlockId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        NotionVersion = "2022-06-28",
+    });
     // TODO: Handle 'response' of type PaginatedList
 }
-catch (SdkException<RetrieveBlockChildrenError> ex)
+catch (ApiException<RetrieveBlockChildrenError> ex)
 {
     if (ex.Error.TryGetError(out var error))
     {
@@ -249,17 +271,12 @@ catch (SdkException<RetrieveBlockChildrenError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>blockId</code> | <code>Guid</code> | The ID of the block whose children to retrieve. This can be a page ID to retrieve page content. |
-| <code>startCursor</code> | <code>string?</code> | Pagination cursor to continue fetching results. |
-| <code>pageSize</code> | <code>int?</code> | Maximum number of blocks to return (max 100). |
-| <code>notionVersion</code> | <code>string</code> | The version of the Notion API to use. The current version is 2022-06-28. This header is required for all API requests.<br>**Default**: "2022-06-28" |
+<code>[RetrieveBlockChildrenRequest](src/NotionApi/Requests/RetrieveBlockChildrenRequest.cs)</code>
 
 </dd>
 </dl>
@@ -269,9 +286,9 @@ catch (SdkException<RetrieveBlockChildrenError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[PaginatedList](Models/PaginatedList.cs)</code>
+**OnSuccess**: <code>[PaginatedList](src/NotionApi/Models/PaginatedList.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RetrieveBlockChildrenError](Errors/RetrieveBlockChildrenError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/NotionApi/Core/Exceptions/ApiException.cs)&lt;[RetrieveBlockChildrenError](src/NotionApi/Errors/RetrieveBlockChildrenError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -282,7 +299,7 @@ catch (SdkException<RetrieveBlockChildrenError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Block&gt; UpdateBlock(Guid blockId, BlocksRequest body, string notionVersion = "2022-06-28", RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;Block&gt; UpdateBlock(UpdateBlockRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -305,10 +322,15 @@ Updates the content of a block. The fields that can be updated depend on the blo
 ```csharp
 try
 {
-    var response = await client.UpdateBlock(blockId, body);
+    var response = await client.UpdateBlock(new UpdateBlockRequest
+    {
+        BlockId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        NotionVersion = "2022-06-28",
+        Body = new BlocksRequest(),
+    });
     // TODO: Handle 'response' of type Block
 }
-catch (SdkException<UpdateBlockError> ex)
+catch (ApiException<UpdateBlockError> ex)
 {
     if (ex.Error.TryGetError(out var error))
     {
@@ -320,16 +342,12 @@ catch (SdkException<UpdateBlockError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>blockId</code> | <code>Guid</code> | The ID of the block to update. |
-| <code>body</code> | <code>[BlocksRequest](Models/BlocksRequest.cs)</code> | - |
-| <code>notionVersion</code> | <code>string</code> | The version of the Notion API to use. The current version is 2022-06-28. This header is required for all API requests.<br>**Default**: "2022-06-28" |
+<code>[UpdateBlockRequest](src/NotionApi/Requests/UpdateBlockRequest.cs)</code>
 
 </dd>
 </dl>
@@ -339,9 +357,9 @@ catch (SdkException<UpdateBlockError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Block](Models/Block.cs)</code>
+**OnSuccess**: <code>[Block](src/NotionApi/Models/Block.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[UpdateBlockError](Errors/UpdateBlockError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/NotionApi/Core/Exceptions/ApiException.cs)&lt;[UpdateBlockError](src/NotionApi/Errors/UpdateBlockError.cs)&gt;</code>
 
 </dd>
 </dl>
