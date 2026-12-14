@@ -13,7 +13,7 @@ Accessor: `client` · Source: `src/NotionApi/NotionApiClient.cs` · 5 operations
   - required: `BlockId`, `Body`
 - **Returns**: `PaginatedList`
 - **Error**: `ApiException<AppendBlockChildrenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 404, 429] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client` · Source: `src/NotionApi/NotionApiClient.cs` · 5 operations
   - required: `BlockId`
 - **Returns**: `Block`
 - **Error**: `ApiException<DeleteBlockError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 404, 429] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -46,7 +46,7 @@ Accessor: `client` · Source: `src/NotionApi/NotionApiClient.cs` · 5 operations
   - required: `BlockId`
 - **Returns**: `Block`
 - **Error**: `ApiException<RetrieveBlockError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 404, 429] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -63,7 +63,7 @@ Accessor: `client` · Source: `src/NotionApi/NotionApiClient.cs` · 5 operations
 - **Query params (wire ← C#)**: `start_cursor` ← `StartCursor`, `page_size` ← `PageSize`
 - **Returns**: `PaginatedList`
 - **Error**: `ApiException<RetrieveBlockChildrenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [401, 404, 429] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -79,7 +79,7 @@ Accessor: `client` · Source: `src/NotionApi/NotionApiClient.cs` · 5 operations
   - required: `BlockId`, `Body`
 - **Returns**: `Block`
 - **Error**: `ApiException<UpdateBlockError>` — **Case A (typed)**
-- **Error accessors**: `TryGetError(out Error)` [400, 401, 404, 429] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetError([NotNullWhen(true)] out Error? value)` [400, 401, 404, 429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

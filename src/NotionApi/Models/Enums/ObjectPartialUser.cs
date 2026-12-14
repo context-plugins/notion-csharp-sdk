@@ -7,14 +7,14 @@ namespace NotionApi.Models.Enums;
 /// <summary>
 /// Always "user".
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Object2>))]
-public sealed record Object2 : OpenStringEnum<Object2>
+[JsonConverter(typeof(StringEnumConverter<ObjectPartialUser>))]
+public sealed class ObjectPartialUser : OpenStringEnum<ObjectPartialUser>
 {
-    private Object2(string value) : base(value)
+    private ObjectPartialUser(string value) : base(value)
     {
     }
 
-    public static readonly Object2 User = new("user");
+    public static readonly ObjectPartialUser User = new("user");
 
     public TResult Match<TResult>(Func<TResult> onUser, Func<string, TResult> otherwise) =>
         this switch

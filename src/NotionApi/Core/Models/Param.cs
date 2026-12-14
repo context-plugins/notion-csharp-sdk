@@ -1,9 +1,8 @@
 namespace NotionApi.Core.Models;
 
-internal readonly record struct Param(
-    string? Key,
-    object? Value,
-    SerializationFormat SerializationFormat = SerializationFormat.Plain)
+internal readonly record struct Param(string? Key, object? Value, SerializationFormat Format)
 {
+    public Param(string? key, object? value) : this(key, value, SerializationFormat.Plain) { }
+
     public Param(object? value) : this(null, value) { }
 }

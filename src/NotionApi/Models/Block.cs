@@ -14,7 +14,11 @@ public record Block
     /// Always "block" for block objects.
     /// </summary>
     [JsonPropertyName("object")]
-    public required Object1 Object { get; init; }
+    public required ObjectBlock Object
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Unique identifier for the block.
@@ -33,7 +37,11 @@ public record Block
     /// The type of block. Determines which type-specific content field is present. Common types include paragraph, heading_1, heading_2, heading_3, bulleted_list_item, numbered_list_item, to_do, toggle, code, image, divider, table, and many more.
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type1 Type { get; init; }
+    public required TypeBlock Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Date and time when the block was created (ISO 8601).

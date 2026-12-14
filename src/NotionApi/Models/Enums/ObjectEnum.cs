@@ -8,7 +8,7 @@ namespace NotionApi.Models.Enums;
 /// Always "list" for paginated responses.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ObjectEnum>))]
-public sealed record ObjectEnum : OpenStringEnum<ObjectEnum>
+public sealed class ObjectEnum : OpenStringEnum<ObjectEnum>
 {
     private ObjectEnum(string value) : base(value)
     {

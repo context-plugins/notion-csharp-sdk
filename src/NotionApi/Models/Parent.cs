@@ -14,7 +14,11 @@ public record Parent
     /// The type of parent.
     /// </summary>
     [JsonPropertyName("type")]
-    public required TypeEnum Type { get; init; }
+    public required TypeEnum Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The ID of the parent database. Present when type is "database_id".

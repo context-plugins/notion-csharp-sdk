@@ -4,7 +4,7 @@ namespace NotionApi.Core.Request;
 
 internal interface IRequest
 {
-    HttpContent Get();
+    HttpContent? Get();
 
     bool CanRetry { get; }
 }

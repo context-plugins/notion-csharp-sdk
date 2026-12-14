@@ -14,7 +14,11 @@ public record PartialUser
     /// Always "user".
     /// </summary>
     [JsonPropertyName("object")]
-    public required Object2 Object { get; init; }
+    public required ObjectPartialUser Object
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Unique identifier for the user.

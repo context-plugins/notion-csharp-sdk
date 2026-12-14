@@ -7,76 +7,76 @@ namespace NotionApi.Models.Enums;
 /// <summary>
 /// The type of block. Determines which type-specific content field is present. Common types include paragraph, heading_1, heading_2, heading_3, bulleted_list_item, numbered_list_item, to_do, toggle, code, image, divider, table, and many more.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Type1>))]
-public sealed record Type1 : OpenStringEnum<Type1>
+[JsonConverter(typeof(StringEnumConverter<TypeBlock>))]
+public sealed class TypeBlock : OpenStringEnum<TypeBlock>
 {
-    private Type1(string value) : base(value)
+    private TypeBlock(string value) : base(value)
     {
     }
 
-    public static readonly Type1 Paragraph = new("paragraph");
+    public static readonly TypeBlock Paragraph = new("paragraph");
 
-    public static readonly Type1 Heading1 = new("heading_1");
+    public static readonly TypeBlock Heading1 = new("heading_1");
 
-    public static readonly Type1 Heading2 = new("heading_2");
+    public static readonly TypeBlock Heading2 = new("heading_2");
 
-    public static readonly Type1 Heading3 = new("heading_3");
+    public static readonly TypeBlock Heading3 = new("heading_3");
 
-    public static readonly Type1 BulletedListItem = new("bulleted_list_item");
+    public static readonly TypeBlock BulletedListItem = new("bulleted_list_item");
 
-    public static readonly Type1 NumberedListItem = new("numbered_list_item");
+    public static readonly TypeBlock NumberedListItem = new("numbered_list_item");
 
-    public static readonly Type1 ToDo = new("to_do");
+    public static readonly TypeBlock ToDo = new("to_do");
 
-    public static readonly Type1 Toggle = new("toggle");
+    public static readonly TypeBlock Toggle = new("toggle");
 
-    public static readonly Type1 ChildPage = new("child_page");
+    public static readonly TypeBlock ChildPage = new("child_page");
 
-    public static readonly Type1 ChildDatabase = new("child_database");
+    public static readonly TypeBlock ChildDatabase = new("child_database");
 
-    public static readonly Type1 Embed = new("embed");
+    public static readonly TypeBlock Embed = new("embed");
 
-    public static readonly Type1 Image = new("image");
+    public static readonly TypeBlock Image = new("image");
 
-    public static readonly Type1 Video = new("video");
+    public static readonly TypeBlock Video = new("video");
 
-    public static readonly Type1 File = new("file");
+    public static readonly TypeBlock File = new("file");
 
-    public static readonly Type1 Pdf = new("pdf");
+    public static readonly TypeBlock Pdf = new("pdf");
 
-    public static readonly Type1 Bookmark = new("bookmark");
+    public static readonly TypeBlock Bookmark = new("bookmark");
 
-    public static readonly Type1 Callout = new("callout");
+    public static readonly TypeBlock Callout = new("callout");
 
-    public static readonly Type1 Quote = new("quote");
+    public static readonly TypeBlock Quote = new("quote");
 
-    public static readonly Type1 Equation = new("equation");
+    public static readonly TypeBlock Equation = new("equation");
 
-    public static readonly Type1 Divider = new("divider");
+    public static readonly TypeBlock Divider = new("divider");
 
-    public static readonly Type1 TableOfContents = new("table_of_contents");
+    public static readonly TypeBlock TableOfContents = new("table_of_contents");
 
-    public static readonly Type1 ColumnList = new("column_list");
+    public static readonly TypeBlock ColumnList = new("column_list");
 
-    public static readonly Type1 Column = new("column");
+    public static readonly TypeBlock Column = new("column");
 
-    public static readonly Type1 LinkPreview = new("link_preview");
+    public static readonly TypeBlock LinkPreview = new("link_preview");
 
-    public static readonly Type1 SyncedBlock = new("synced_block");
+    public static readonly TypeBlock SyncedBlock = new("synced_block");
 
-    public static readonly Type1 Template = new("template");
+    public static readonly TypeBlock Template = new("template");
 
-    public static readonly Type1 LinkToPage = new("link_to_page");
+    public static readonly TypeBlock LinkToPage = new("link_to_page");
 
-    public static readonly Type1 Table = new("table");
+    public static readonly TypeBlock Table = new("table");
 
-    public static readonly Type1 TableRow = new("table_row");
+    public static readonly TypeBlock TableRow = new("table_row");
 
-    public static readonly Type1 Code = new("code");
+    public static readonly TypeBlock Code = new("code");
 
-    public static readonly Type1 Audio = new("audio");
+    public static readonly TypeBlock Audio = new("audio");
 
-    public static readonly Type1 Breadcrumb = new("breadcrumb");
+    public static readonly TypeBlock Breadcrumb = new("breadcrumb");
 
     public TResult Match<TResult>(Func<TResult> onParagraph,
         Func<TResult> onHeading1,

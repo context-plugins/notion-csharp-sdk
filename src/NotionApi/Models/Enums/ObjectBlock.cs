@@ -7,14 +7,14 @@ namespace NotionApi.Models.Enums;
 /// <summary>
 /// Always "block" for block objects.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Object1>))]
-public sealed record Object1 : OpenStringEnum<Object1>
+[JsonConverter(typeof(StringEnumConverter<ObjectBlock>))]
+public sealed class ObjectBlock : OpenStringEnum<ObjectBlock>
 {
-    private Object1(string value) : base(value)
+    private ObjectBlock(string value) : base(value)
     {
     }
 
-    public static readonly Object1 Block = new("block");
+    public static readonly ObjectBlock Block = new("block");
 
     public TResult Match<TResult>(Func<TResult> onBlock, Func<string, TResult> otherwise) =>
         this switch

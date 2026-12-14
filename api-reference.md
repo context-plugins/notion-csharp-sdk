@@ -1,6 +1,8 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a credential that cannot be applied as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
 > Source: [NotionApiClient](src/NotionApi/NotionApiClient.cs)
 
@@ -37,9 +39,9 @@ try
             Children = [
                 new Block
                 {
-                    Object = Object1.Block,
+                    Object = ObjectBlock.Block,
                     Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
-                    Type = Type1.Paragraph,
+                    Type = TypeBlock.Paragraph,
                     CreatedTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
                     LastEditedTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
                     HasChildren = true,

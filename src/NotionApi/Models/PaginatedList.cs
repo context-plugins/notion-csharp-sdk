@@ -1,6 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using NotionApi.Core.Extensions;
 using NotionApi.Core.Models;
+using NotionApi.Models.Enums;
 
 namespace NotionApi.Models;
 
@@ -13,13 +17,21 @@ public record PaginatedList
     /// Always "list" for paginated responses.
     /// </summary>
     [JsonPropertyName("object")]
-    public required object Object { get; init; }
+    public required ObjectEnum Object
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The array of result objects for the current page.
     /// </summary>
     [JsonPropertyName("results")]
-    public required IReadOnlyList<object> Results { get; init; }
+    public required IReadOnlyList<IReadOnlyDictionary<string, JsonElement>> Results
+    {
+        get;
+        init => field = (value ?? throw new ArgumentNullException(nameof(value))).ToOrdinalDictionaries();
+    }
 
     /// <summary>
     /// The cursor to use for the next page of results, or null if there are no more results.
@@ -49,4 +61,36 @@ public record PaginatedList
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PaginatedList? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Object.ValueEquals(other.Object)
+            && Results.ValueEquals(other.Results)
+            && NextCursor.ValueEquals(other.NextCursor)
+            && HasMore.ValueEquals(other.HasMore)
+            && Type.ValueEquals(other.Type)
+            && RequestId.ValueEquals(other.RequestId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Object);
+        hash.AddValue(Results);
+        hash.AddValue(NextCursor);
+        hash.AddValue(HasMore);
+        hash.AddValue(Type);
+        hash.AddValue(RequestId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

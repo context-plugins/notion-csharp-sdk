@@ -1,3 +1,4 @@
+using NotionApi.Core;
 using NotionApi.Core.Authentication;
 using NotionApi.Core.Authentication.Bearer;
 
@@ -9,6 +10,10 @@ internal sealed class AuthSchemes
 
     public AuthSchemes(NotionApiClientOptions options)
     {
-        BearerAuth = BearerAuthScheme.Create(options.BearerAuth);
+        BearerAuth =
+            BearerAuthScheme.Create(
+                "BearerAuth",
+                options.BearerAuthProvider,
+                options.BearerAuth ?? EnvironmentVariables.Get("NOTION_API_BEARER_AUTH"));
     }
 }

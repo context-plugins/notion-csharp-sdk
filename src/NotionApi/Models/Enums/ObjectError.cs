@@ -7,14 +7,14 @@ namespace NotionApi.Models.Enums;
 /// <summary>
 /// Always "error" for error responses.
 /// </summary>
-[JsonConverter(typeof(StringEnumConverter<Object3>))]
-public sealed record Object3 : OpenStringEnum<Object3>
+[JsonConverter(typeof(StringEnumConverter<ObjectError>))]
+public sealed class ObjectError : OpenStringEnum<ObjectError>
 {
-    private Object3(string value) : base(value)
+    private ObjectError(string value) : base(value)
     {
     }
 
-    public static readonly Object3 Error = new("error");
+    public static readonly ObjectError Error = new("error");
 
     public TResult Match<TResult>(Func<TResult> onError, Func<string, TResult> otherwise) =>
         this switch
