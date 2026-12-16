@@ -1,7 +1,7 @@
 using System;
 using NotionApi.Models;
 
-namespace NotionApi.Requests;
+namespace NotionApi.Requests.Blocks;
 
 /// <summary>
 /// The inputs of the AppendBlockChildren operation.

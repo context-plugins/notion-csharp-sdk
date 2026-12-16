@@ -1,17 +1,9 @@
-using System;
 using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
+using NotionApi.Api;
 using NotionApi.Core;
 using NotionApi.Core.Configuration;
-using NotionApi.Core.Exceptions;
 using NotionApi.Core.Logging;
 using NotionApi.Core.Models;
-using NotionApi.Core.Request;
-using NotionApi.Core.Response;
-using NotionApi.Errors;
-using NotionApi.Models;
-using NotionApi.Requests;
 
 namespace NotionApi;
 
@@ -59,146 +51,32 @@ public sealed class NotionApiClient
     }
 
     /// <summary>
-    /// Notion Append block children
+    /// Blocks are the fundamental units of content in Notion. Every page is composed of blocks, which can be paragraphs, headings, images, tables, lists, and many other types. Blocks can have children, forming a tree structure. Use these endpoints to retrieve, update, delete blocks and manage block children.
     /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PaginatedList"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="AppendBlockChildrenError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Creates and appends new children blocks to the parent block specified by block_id. Returns the updated parent block. Blocks can be appended to pages, or to other blocks that support children. The maximum number of blocks that can be appended in a single request is 100.
-    /// </remarks>
-    public Task<PaginatedList> AppendBlockChildren(AppendBlockChildrenRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default("/blocks/{block_id}/children"),
-            [new TemplateParam("block_id", request.BlockId)],
-            [],
-            [
-                new HeaderParam("Notion-Version", request.NotionVersion),
-                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
-            ],
-            new HttpMethod("PATCH"),
-            JsonRequest.Create(request.Body),
-            JsonResponse.Create<PaginatedList>(),
-            AppendBlockChildrenError.Response,
-            _auth.BearerAuth,
-            requestOptions,
-            cancellationToken);
+    public Blocks Blocks => field ??= new Blocks(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Notion Delete a block
+    /// Comments allow integrations to read and create comments on pages and blocks within Notion. Comments support rich text content and are associated with discussion threads.
     /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Block"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="DeleteBlockError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Sets a Block object, including page blocks, to archived: true using the ID specified in the path. This is equivalent to trashing the block in the Notion UI. To restore an archived block, use the update block endpoint to set archived to false.
-    /// </remarks>
-    public Task<Block> DeleteBlock(DeleteBlockRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default("/blocks/{block_id}"),
-            [new TemplateParam("block_id", request.BlockId)],
-            [],
-            [
-                new HeaderParam("Notion-Version", request.NotionVersion),
-                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
-            ],
-            HttpMethod.Delete,
-            EmptyBody.Instance,
-            JsonResponse.Create<Block>(),
-            DeleteBlockError.Response,
-            _auth.BearerAuth,
-            requestOptions,
-            cancellationToken);
+    public Comments Comments => field ??= new Comments(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Notion Retrieve a block
+    /// Databases are collections of Notion pages organized with a shared schema of properties. Each database defines columns (properties) that all its pages share. Databases support filtering, sorting, and querying. Use these endpoints to create, retrieve, update, and query databases.
     /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Block"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="RetrieveBlockError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Retrieves a Block object using the ID specified in the path. If the block is a page, the page properties will be returned. The block's children are not included; use the retrieve block children endpoint to get them.
-    /// </remarks>
-    public Task<Block> RetrieveBlock(RetrieveBlockRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default("/blocks/{block_id}"),
-            [new TemplateParam("block_id", request.BlockId)],
-            [],
-            [new HeaderParam("Notion-Version", request.NotionVersion)],
-            HttpMethod.Get,
-            EmptyBody.Instance,
-            JsonResponse.Create<Block>(),
-            RetrieveBlockError.Response,
-            _auth.BearerAuth,
-            requestOptions,
-            cancellationToken);
+    public Databases Databases => field ??= new Databases(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Notion Retrieve block children
+    /// Pages represent documents in Notion workspaces. They can exist as standalone pages or as entries within a database. Pages contain properties (metadata) and content composed of blocks. Use these endpoints to create, retrieve, update, archive, and manage page properties and content.
     /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="PaginatedList"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="RetrieveBlockChildrenError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Returns a paginated array of child block objects contained in the block using the ID specified. This is used to read page content by passing a page ID as the block_id. Responses include a maximum of 100 blocks per request and are returned in the order they appear in the parent block.
-    /// </remarks>
-    public Task<PaginatedList> RetrieveBlockChildren(RetrieveBlockChildrenRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default("/blocks/{block_id}/children"),
-            [new TemplateParam("block_id", request.BlockId)],
-            [new Param("start_cursor", request.StartCursor), new Param("page_size", request.PageSize)],
-            [new HeaderParam("Notion-Version", request.NotionVersion)],
-            HttpMethod.Get,
-            EmptyBody.Instance,
-            JsonResponse.Create<PaginatedList>(),
-            RetrieveBlockChildrenError.Response,
-            _auth.BearerAuth,
-            requestOptions,
-            cancellationToken);
+    public Pages Pages => field ??= new Pages(_rawClient, _server, _auth);
 
     /// <summary>
-    /// Notion Update a block
+    /// Search allows querying across all pages and databases that the integration has access to. Results can be filtered by object type and sorted by relevance or last edited time.
     /// </summary>
-    /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
-    /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Block"/> instance.</returns>
-    /// <exception cref="ApiException{TError}"> of <see cref="UpdateBlockError"/> when the server returns an error response.</exception>
-    /// <remarks>
-    /// Updates the content of a block. The fields that can be updated depend on the block type. Blocks can also be archived by setting the archived field to true.
-    /// </remarks>
-    public Task<Block> UpdateBlock(UpdateBlockRequest request,
-        RequestOptions? requestOptions = null,
-        CancellationToken cancellationToken = default) =>
-        _rawClient.Execute(
-            _server.Default("/blocks/{block_id}"),
-            [new TemplateParam("block_id", request.BlockId)],
-            [],
-            [
-                new HeaderParam("Notion-Version", request.NotionVersion),
-                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
-            ],
-            new HttpMethod("PATCH"),
-            JsonRequest.Create(request.Body),
-            JsonResponse.Create<Block>(),
-            UpdateBlockError.Response,
-            _auth.BearerAuth,
-            requestOptions,
-            cancellationToken);
+    public Search Search => field ??= new Search(_rawClient, _server, _auth);
+
+    /// <summary>
+    /// Users represent people or bots in a Notion workspace. Person users are human members of the workspace, while bot users represent API integrations. Use these endpoints to list users, retrieve specific users, or get information about the current bot integration.
+    /// </summary>
+    public Users Users => field ??= new Users(_rawClient, _server, _auth);
 }

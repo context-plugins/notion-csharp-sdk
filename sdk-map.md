@@ -42,7 +42,7 @@ services.AddNotionApiClient(options =>
 });
 ```
 
-Every operation is a method on the client. Source: `src/NotionApi/NotionApiClient.cs`. The only constructor is `NotionApiClient(HttpClient httpClient, NotionApiClientOptions options)`.
+Every API group is a property on the client (e.g. `client.Blocks`). Source: `src/NotionApi/NotionApiClient.cs`. The only constructor is `NotionApiClient(HttpClient httpClient, NotionApiClientOptions options)`.
 
 All `NotionApiClientOptions` properties (source: `src/NotionApi/NotionApiClientOptions.cs`):
 
@@ -85,12 +85,13 @@ Operations are **throw-based**. On an error status the SDK throws `ApiException<
 
 `ApiException<TError>` is one leaf of the `SdkException` family (`src/NotionApi/Core/Exceptions/SdkException.cs`): a request that produced no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match its declared type as `ResponseDeserializationException`, and a required credential that is not configured, or one that could not be applied, as `AuthSchemeException`. Every one of them names the failed call. The full table is in [README → Error Handling](README.md#error-handling).
 
-Core error types (`src/NotionApi/Core/ErrorResponse/`) — public members with their **declared types**, verbatim from source:
+Core result and error types — public members with their **declared types**, verbatim from source:
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — abstract base of the 5 typed error classes in `src/NotionApi/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/NotionApi/Core/ErrorResponse/ApiError.cs` |
+| `ApiError` — abstract base of the 19 typed error classes in `src/NotionApi/Errors/` | `TryGetRawError([NotNullWhen(true)] out RawError? error): bool` | `src/NotionApi/Core/ErrorResponse/ApiError.cs` |
 | `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/NotionApi/Core/ErrorResponse/RawError.cs` |
+| `ApiResult<TResponse, TError>` — what every `…AsResult` sibling returns (namespace `NotionApi.Core.Models`) | `StatusCode: HttpStatusCode` · `Headers: HttpResponseHeaders` · `ContentType: MediaTypeHeaderValue?` · `TryGetResponse([MaybeNullWhen(false)] out TResponse response): bool` · `TryGetError([MaybeNullWhen(false)] out TError error): bool` · `Match<TResult>(Func<TResponse, TResult> onSuccess, Func<TError, TResult> onFailure): TResult` · `Match(Action<TResponse> onSuccess, Action<TError> onFailure): void` · `Deconstruct(out bool isSuccess, [NotNullWhen(true)] out TResponse? response, [NotNullWhen(false)] out TError? error): void` · `GetResponseOrThrow(): TResponse` | `src/NotionApi/Core/Models/ApiResult.cs` |
 
 Every accessor over a reference-type payload, on a typed error and on a `OneOf`/`AnyOf` union alike, is `[NotNullWhen(true)] out T?`: read the value inside the `if`, where the compiler has narrowed it; a value-type payload (`long`, `JsonElement`) stays a bare `out`.
 
@@ -99,7 +100,7 @@ Typed-error payload shapes (the `out` types in each operation page's error-acces
 ```csharp
 try
 {
-    var response = await client.AppendBlockChildren(new AppendBlockChildrenRequest
+    var response = await client.Blocks.AppendBlockChildren(new AppendBlockChildrenRequest
     {
         BlockId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
         NotionVersion = "2022-06-28",
@@ -138,20 +139,61 @@ catch (ApiException<RawError> ex)
 }
 ```
 
-**No-throw (`…Result`) variants: absent across this SDK** — every operation is throw-only. Of **5 operations**, **5 are Case A (typed)** and **0 are Case B (raw)**.
+**Every operation also has a no-throw sibling, `{Operation}AsResult`.** It takes the same parameters and returns `ApiResult<TResponse, TError>` — `Pageable<ApiResult<{Page}, TError>, {Item}>` for a paged operation — holding the response or the same `TError`, with `StatusCode` and `Headers` on a success as well as on an error. It still throws for everything except an error status. It also throws `ResponseDeserializationException` for an error status whose body does not match its declared type. Read a paged sibling with `.AsPages()`: enumerating its items directly stops at a failed page without surfacing the error.
+
+```csharp
+var result = await client.Blocks.AppendBlockChildrenAsResult(new AppendBlockChildrenRequest
+{
+    BlockId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    NotionVersion = "2022-06-28",
+    Body = new BlocksChildrenRequest
+    {
+        Children = [
+            new Block
+            {
+                Object = ObjectBlock.Block,
+                Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+                Type = TypeBlock.Paragraph,
+                CreatedTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+                LastEditedTime = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+                HasChildren = true,
+            },
+        ],
+    },
+});
+// result.StatusCode and result.Headers are set on a success and on an error
+if (result.TryGetResponse(out var response))
+{
+    // success
+}
+else if (result.TryGetError(out var error))
+{
+    // Case A — typed error
+    if (error.TryGetError(out var payload))
+    {
+        // Handle 400, 401, 404, 429
+    }
+    else if (error.TryGetRawError(out var raw))
+    {
+        // Any other error status
+    }
+}
+```
+
+Of **19 operations**, **19 are Case A (typed)** and **0 are Case B (raw)**.
 
 ---
 
-## Operations — by controller (1 group, 5 operations)
+## Operations — by controller (6 groups, 19 operations)
 
-Each links to a sub-page with one row per operation: signature, the request record's required members, query-param wire names (with the serialization style where the spec declares one), return type, error Case A/B, and Case A's typed accessors with their statuses. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a body, return, or error payload to its source is a lookup, never a search. `RawError` is excluded there (its members and path are above); an operation with no table names nothing but primitives and `RawError`.
+Each links to a sub-page with one row per operation: signature, the request record's required members, query-param wire names (with the serialization style where the spec declares one), return type, the `…AsResult` sibling, error Case A/B, and Case A's typed accessors with their statuses. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a body, return, or error payload to its source is a lookup, never a search. `RawError` is excluded there (its members and path are above); an operation with no table names nothing but primitives and `RawError`.
 
 **Each row states what is specific to its operation. Everything below holds for EVERY operation unless that operation's row says otherwise, so a row silent on one of these points is telling you the default here applies — take it and move on rather than opening the source to confirm it.**
 
 | Applies to every operation | Stated where | A row appears only when |
 | --- | --- | --- |
-| **Throw-only** — no `…Result`/no-throw variant exists anywhere in this SDK | this page, Error-handling model | a no-throw sibling exists (none do at this SDK version) |
-| **No pagination** — the operation returns a single response, not a `Pageable` | here | pagination is offered — the block carries a **Pagination** bullet naming the posture (page-, offset-, cursor- or link-based, or the `page`-without-page-size case) |
+| **Two forms** — `Op(…)` returns the response and throws on an error status; `OpAsResult(…)` takes the same parameters and returns `ApiResult<TResponse, TError>` | this page, Error-handling model | never — every operation has both; the block's **Result** line spells the sibling |
+| **No SDK paging helper** — the call returns one response, not a `Pageable`, so the SDK never fetches a second page for you. | here; **dotnet-configuration-resilience** § *Pagination* (how to loop pages yourself, and the page cap) | pagination is offered — the block carries a **Pagination** bullet naming the posture (page-, offset-, cursor- or link-based, or the `page`-without-page-size case) |
 | **Case B error accessors are always these four** — `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | the `RawError` row above | never — a `Case B` label always implies exactly these four; Case A rows list their own typed accessors |
 | **Server group `Default`** — base URL per Servers & auth below | here | the operation is on another group — its block carries a **Server group** bullet |
 | **Inputs are one request record** — an operation that takes input takes a single request record as its first parameter; build it with an object initializer, using the property names in the record's source (its file is in the operation's **Type sources**). A member the row does not list as required is optional or already carries the spec's default | here | never — it always holds |
@@ -162,7 +204,12 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Controller (`client.X`) | Ops | Page |
 | --- | --- | --- |
-| `client` (root) | 5 | [map/operations/NotionApiClient.md](map/operations/NotionApiClient.md) |
+| `Blocks` | 5 | [map/operations/Blocks.md](map/operations/Blocks.md) |
+| `Comments` | 2 | [map/operations/Comments.md](map/operations/Comments.md) |
+| `Databases` | 4 | [map/operations/Databases.md](map/operations/Databases.md) |
+| `Pages` | 4 | [map/operations/Pages.md](map/operations/Pages.md) |
+| `Search` | 1 | [map/operations/Search.md](map/operations/Search.md) |
+| `Users` | 3 | [map/operations/Users.md](map/operations/Users.md) |
 
 ---
 
@@ -172,10 +219,11 @@ Each links to a sub-page with one row per operation: signature, the request reco
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 8 | `src/NotionApi/Models/` |
-| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 6 | `src/NotionApi/Models/Enums/` |
-| Typed error classes (`: ApiError`, one per Case A operation) | 5 | `src/NotionApi/Errors/` |
-| Request records (one per operation that takes input; never serialized) | 5 | `src/NotionApi/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
+| Records (plain `record` data models) | 46 | `src/NotionApi/Models/` |
+| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 6 | `src/NotionApi/Models/AnyOf/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 26 | `src/NotionApi/Models/Enums/` |
+| Typed error classes (`: ApiError`, one per Case A operation) | 19 | `src/NotionApi/Errors/` |
+| Request records (one per operation that takes input; never serialized) | 19 | `src/NotionApi/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
 Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read one variant via `TryGet…(out …)` or branch over all of them with the generated `Match`, which takes one `on{Variant}` handler per variant in declaration order and then `otherwise`, which receives the raw `JsonElement` of a value the SDK could not place: unions are open on read, so an unrecognised discriminator value or a body no variant accepts lands in `TryGetUnknown(out JsonElement)` and re-serializes verbatim; pass handlers by name, and treat an added or moved variant as a breaking change; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — use the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`); there is no public factory, so resolve a raw value with `TryGetKnownValue` and branch with the generated `Match`, whose `otherwise` arm receives any value the SDK does not declare.
 
@@ -184,8 +232,10 @@ Namespaces by content type (add `using` accordingly):
 | Contents | Namespace |
 | --- | --- |
 | Client & options (root) | `NotionApi` |
+| Operation controllers (`src/NotionApi/Api/`) | `NotionApi.Api` |
 | Records (`src/NotionApi/Models/`) | `NotionApi.Models` |
 | Enums (`src/NotionApi/Models/Enums/`) | `NotionApi.Models.Enums` |
+| AnyOf unions (`src/NotionApi/Models/AnyOf/`) | `NotionApi.Models.AnyOf` |
 | Error classes (`src/NotionApi/Errors/`) | `NotionApi.Errors` |
 | Request records (`src/NotionApi/Requests/`) | `NotionApi.Requests` — plus `.<Controller>` for a controller's records (an operation with several tags is filed under the first tag it declares) |
 

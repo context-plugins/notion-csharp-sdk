@@ -1,25 +1,30 @@
 using System;
 using NotionApi.Core.Validation.Attributes;
 
-namespace NotionApi.Requests;
+namespace NotionApi.Requests.Pages;
 
 /// <summary>
-/// The inputs of the RetrieveBlockChildren operation.
+/// The inputs of the RetrievePageProperty operation.
 /// </summary>
-public sealed record RetrieveBlockChildrenRequest
+public sealed record RetrievePagePropertyRequest
 {
     /// <summary>
-    /// The ID of the block whose children to retrieve. This can be a page ID to retrieve page content.
+    /// The ID of the page.
     /// </summary>
-    public required Guid BlockId { get; init; }
+    public required Guid PageId { get; init; }
 
     /// <summary>
-    /// Pagination cursor to continue fetching results.
+    /// The ID of the property to retrieve.
+    /// </summary>
+    public required string PropertyId { get; init; }
+
+    /// <summary>
+    /// Pagination cursor for paginated property types. If supplied, returns results starting after the cursor.
     /// </summary>
     public string? StartCursor { get; init; }
 
     /// <summary>
-    /// Maximum number of blocks to return (max 100).
+    /// Maximum number of property items to return (max 100).
     /// </summary>
     [Maximum(100)]
     public int? PageSize { get; init; }

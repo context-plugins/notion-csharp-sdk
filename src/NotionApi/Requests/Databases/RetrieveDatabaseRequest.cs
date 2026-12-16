@@ -1,16 +1,16 @@
 using System;
 
-namespace NotionApi.Requests;
+namespace NotionApi.Requests.Databases;
 
 /// <summary>
-/// The inputs of the RetrieveBlock operation.
+/// The inputs of the RetrieveDatabase operation.
 /// </summary>
-public sealed record RetrieveBlockRequest
+public sealed record RetrieveDatabaseRequest
 {
     /// <summary>
-    /// The ID of the block to retrieve.
+    /// The ID of the database to retrieve.
     /// </summary>
-    public required Guid BlockId { get; init; }
+    public required Guid DatabaseId { get; init; }
 
     /// <summary>
     /// The version of the Notion API to use. The current version is 2022-06-28. This header is required for all API requests.
